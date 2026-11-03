@@ -1047,6 +1047,8 @@ def crowdflow_upload_image():
             return jsonify({"success": False, "error": "Empty filename"}), 400
         
         from werkzeug.utils import secure_filename
+import utils.transport
+import utils.session
         filename = f"blueprint_{int(datetime.datetime.now().timestamp())}_{secure_filename(file.filename)}"
         upload_folder = os.path.join(app.static_folder, 'uploads')
         os.makedirs(upload_folder, exist_ok=True)
